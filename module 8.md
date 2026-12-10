@@ -153,7 +153,7 @@ Read the number of strings n from the user Dynamically allocate memory for each 
 6.	Memory Deallocation
 Free the memory allocated for each string in s Free the memory allocated for s
 7.	End
- 
+
 ### Program:
 ```c
 #include <stdio.h>
