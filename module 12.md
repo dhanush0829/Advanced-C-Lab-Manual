@@ -14,12 +14,72 @@ Algorithm:
 7.	Move to the next node using the next pointer.
  
 Program:
+```py
+#include <stdio.h>
+#include <stdlib.h>
 
-//type your code here
+struct Node
+{
+    int data;
+    struct Node *next;
+};
 
+struct Node *head = NULL;
+
+void display()
+{
+    struct Node *p = head;
+
+    if (p == NULL)
+    {
+        printf("Stack is empty.\n");
+        return;
+    }
+
+    printf("Stack elements are:\n");
+
+    while (p != NULL)
+    {
+        printf("%d\n", p->data);
+        p = p->next;
+    }
+}
+
+int main()
+{
+    struct Node *p1, *p2, *p3;
+
+    p1 = (struct Node *)malloc(sizeof(struct Node));
+    p2 = (struct Node *)malloc(sizeof(struct Node));
+    p3 = (struct Node *)malloc(sizeof(struct Node));
+
+    p1->data = 30;
+    p1->next = p2;
+
+    p2->data = 20;
+    p2->next = p3;
+
+    p3->data = 10;
+    p3->next = NULL;
+
+    head = p1;
+
+    display();
+
+    free(p1);
+    free(p2);
+    free(p3);
+
+    return 0;
+}
+```
 Output:
-
-//paste your output here
+```
+Stack elements are:
+30
+20
+10
+```
 
 
 Result:
@@ -39,12 +99,93 @@ Algorithm:
 4.	Set head to point to the next node in the stack.
  
 Program:
+```py
+#include <stdio.h>
+#include <stdlib.h>
 
-//type your code here
+struct Node
+{
+    int data;
+    struct Node *next;
+};
 
+struct Node *head = NULL;
+
+void pop()
+{
+    struct Node *temp;
+
+    if (head == NULL)
+    {
+        printf("Stack is empty.\n");
+    }
+    else
+    {
+        temp = head;
+        printf("Popped element: %d\n", head->data);
+        head = head->next;
+        free(temp);
+    }
+}
+
+void display()
+{
+    struct Node *p = head;
+
+    printf("Stack elements are:\n");
+
+    while (p != NULL)
+    {
+        printf("%d\n", p->data);
+        p = p->next;
+    }
+}
+
+int main()
+{
+    struct Node *p1, *p2, *p3;
+
+    p1 = (struct Node *)malloc(sizeof(struct Node));
+    p2 = (struct Node *)malloc(sizeof(struct Node));
+    p3 = (struct Node *)malloc(sizeof(struct Node));
+
+    p1->data = 30;
+    p1->next = p2;
+
+    p2->data = 20;
+    p2->next = p3;
+
+    p3->data = 10;
+    p3->next = NULL;
+
+    head = p1;
+
+    printf("Stack before POP:\n");
+    display();
+
+    pop();
+
+    printf("Stack after POP:\n");
+    display();
+
+    return 0;
+}
+```
 Output:
+```
+Stack before POP:
+Stack elements are:
+30
+20
+10
 
-//paste your output here
+Popped element: 30
+
+Stack after POP:
+Stack elements are:
+20
+10
+```
 
 
 
@@ -63,12 +204,73 @@ Algorithm:
 5.	End the display function.
  
 Program:
+```py
+#include <stdio.h>
+#include <stdlib.h>
 
-//type your code here
+struct Node
+{
+    int data;
+    struct Node *next;
+};
+
+struct Node *front = NULL;
+
+void display()
+{
+    struct Node *p = front;
+
+    if (front == NULL)
+    {
+        printf("Queue is empty.\n");
+        return;
+    }
+
+    printf("Queue elements are:\n");
+
+    while (p != NULL)
+    {
+        printf("%d\n", p->data);
+        p = p->next;
+    }
+}
+
+int main()
+{
+    struct Node *p1, *p2, *p3;
+
+    p1 = (struct Node *)malloc(sizeof(struct Node));
+    p2 = (struct Node *)malloc(sizeof(struct Node));
+    p3 = (struct Node *)malloc(sizeof(struct Node));
+
+    p1->data = 10;
+    p1->next = p2;
+
+    p2->data = 20;
+    p2->next = p3;
+
+    p3->data = 30;
+    p3->next = NULL;
+
+    front = p1;
+
+    display();
+
+    free(p1);
+    free(p2);
+    free(p3);
+
+    return 0;
+}
+```
 
 Output:
-
-//paste your output here
+```
+Queue elements are:
+10
+20
+30
+```
 
 Result:
 Thus, the program to display queue elements using linked list is verified successfully.
@@ -89,12 +291,72 @@ Algorithm:
 6.	End of Enqueue Operation
  
 Program:
+```py
+#include <stdio.h>
+#include <stdlib.h>
 
-//type your code here
+struct Node
+{
+    int data;
+    struct Node *next;
+};
 
+struct Node *front = NULL;
+struct Node *rear = NULL;
+
+void enqueue(int value)
+{
+    struct Node *p;
+
+    p = (struct Node *)malloc(sizeof(struct Node));
+
+    p->data = value;
+    p->next = NULL;
+
+    if (front == NULL)
+    {
+        front = p;
+        rear = p;
+    }
+    else
+    {
+        rear->next = p;
+        rear = p;
+    }
+}
+
+void display()
+{
+    struct Node *temp = front;
+
+    printf("Queue elements are:\n");
+
+    while (temp != NULL)
+    {
+        printf("%d\n", temp->data);
+        temp = temp->next;
+    }
+}
+
+int main()
+{
+    enqueue(10);
+    enqueue(20);
+    enqueue(30);
+
+    display();
+
+    return 0;
+}
+
+```
 Output:
-
-//paste your output here
+```
+Queue elements are:
+10
+20
+30
+```
 
 Result:
 Thus, the program to insert elements in queue using linked list is verified successfully.
@@ -116,14 +378,66 @@ o	If the queue is empty (i.e., the front pointer is NULL), return an error or a 
 o	If the queue is not empty, return the data stored in the front node of the linked list (i.e., the element at the head of the queue).
 
 Program:
+```py
+#include <stdio.h>
+#include <stdlib.h>
 
-//type your code here
+struct Node
+{
+    int data;
+    struct Node *next;
+};
+
+struct Node *front = NULL;
+
+int peek()
+{
+    if (front == NULL)
+    {
+        printf("Queue is empty.\n");
+        return -1;
+    }
+
+    return front->data;
+}
+
+int main()
+{
+    struct Node *p1, *p2, *p3;
+    int value;
+
+    p1 = (struct Node *)malloc(sizeof(struct Node));
+    p2 = (struct Node *)malloc(sizeof(struct Node));
+    p3 = (struct Node *)malloc(sizeof(struct Node));
+
+    p1->data = 10;
+    p1->next = p2;
+
+    p2->data = 20;
+    p2->next = p3;
+
+    p3->data = 30;
+    p3->next = NULL;
+
+    front = p1;
+
+    value = peek();
+
+    if (value != -1)
+        printf("Peek element of the queue: %d\n", value);
+
+    free(p1);
+    free(p2);
+    free(p3);
+
+    return 0;
+}
+```
 
 Output:
-
-//paste your output here
-
-
+```
+Peek element of the queue: 10
+```
 
 Result:
 
